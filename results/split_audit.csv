@@ -1,0 +1,8 @@
+train_rows,test_deals,candidate_predictions,identical_test_set,nested_training_sample,train_test_overlap
+100,2000,12000,True,True,False
+250,2000,12000,True,True,False
+500,2000,12000,True,True,False
+1000,2000,12000,True,True,False
+2000,2000,12000,True,True,False
+4000,2000,12000,True,True,False
+8000,2000,12000,True,True,False

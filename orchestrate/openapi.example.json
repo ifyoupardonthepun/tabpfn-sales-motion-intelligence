@@ -1,0 +1,264 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Sales Motion Intelligence",
+    "description": "Enterprise sales recommendation engine powered by TabPFN and conventional ML models.",
+    "version": "3.0.0"
+  },
+  "paths": {
+    "/opportunity": {
+      "get": {
+        "summary": "Retrieve sales opportunity details (V3)",
+        "description": "Retrieve synthetic opportunity characteristics\nand historical technical engagement information.",
+        "operationId": "get_opportunity_v3",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "opportunity_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^SYN-[0-9]{8}$",
+              "title": "Opportunity Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/recommend": {
+      "get": {
+        "summary": "Recommend the next technical sales activity (V3)",
+        "description": "Rank six technical engagements by their\npredicted probability of winning within 90 days.",
+        "operationId": "recommend_next_action_v3",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "opportunity_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^SYN-[0-9]{8}$",
+              "title": "Opportunity Id"
+            }
+          },
+          {
+            "name": "model",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "tabpfn",
+                "catboost",
+                "logistic"
+              ],
+              "type": "string",
+              "default": "tabpfn",
+              "title": "Model"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/compare": {
+      "get": {
+        "summary": "Compare TabPFN, CatBoost and logistic regression (V3)",
+        "description": "Compare recommendations from three predictive\nmodels using the same opportunity characteristics.",
+        "operationId": "compare_models_v3",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "opportunity_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^SYN-[0-9]{8}$",
+              "title": "Opportunity Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/simulate": {
+      "get": {
+        "summary": "Evaluate hypothetical changes to a sales opportunity (V3)",
+        "description": "Recalculate TabPFN recommendations after\nhypothetical changes to deal characteristics.\n\nInclude all active hypothetical changes on\nevery request.",
+        "operationId": "simulate_scenario_v3",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "opportunity_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^SYN-[0-9]{8}$",
+              "title": "Opportunity Id"
+            }
+          },
+          {
+            "name": "amount_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "maximum": 50000000,
+              "minimum": 1000,
+              "title": "Amount Usd"
+            }
+          },
+          {
+            "name": "stage",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "Discovery",
+                "Technical Evaluation",
+                "Commercial Review"
+              ],
+              "type": "string",
+              "title": "Stage"
+            }
+          },
+          {
+            "name": "buyer_readiness",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "maximum": 1,
+              "minimum": 0,
+              "title": "Buyer Readiness"
+            }
+          },
+          {
+            "name": "complexity",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 5,
+              "minimum": 1,
+              "title": "Complexity"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/benchmark": {
+      "get": {
+        "summary": "Retrieve historical predictive model benchmarks (V3)",
+        "description": "Retrieve predictive performance, recommendation\nquality and policy regret for a given training size.",
+        "operationId": "get_benchmark_results_v3",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "training_rows",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "100",
+                "250",
+                "500",
+                "1000",
+                "2000",
+                "4000",
+                "8000"
+              ],
+              "type": "string",
+              "default": "500",
+              "title": "Training Rows"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "HTTPBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://sales-api.example.com"
+    }
+  ]
+}
