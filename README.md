@@ -120,6 +120,22 @@ flowchart TD
 
 The agent extracts the request and presents tool results. Python computes the rankings. The [integration guide](orchestrate/README.md) includes the V3 contract, example agent instructions and an optional Worker template. The [SQL example](feature_history.sql) shows how to count only events preceding a decision.
 
+### Inference, caching and API usage
+
+When a seller requests a new TabPFN recommendation, the service scores all six actions in one `predict_proba` batch. If the seller then asks for a model comparison, `/compare` can reuse that TabPFN result while CatBoost and logistic regression run locally. Opportunity lookups and saved benchmark queries require no model inference.
+
+The [inference service](inference.py) keeps three in-memory caches per FastAPI worker. Each evicts its least recently used entry when full.
+
+| Cache | Capacity per worker | Work saved on a hit |
+|---|---:|---|
+| `load_data()` | 1 dataset split | Reading and preparing the synthetic data |
+| `get_model()` | 3 fitted models | Fitting the requested model again |
+| `recommend()` | 256 recommendations | Scoring the six actions again, including any hosted prediction |
+
+The recommendation key includes the opportunity ID, model and supplied scenario overrides. Changing the budget or stage in `/simulate` creates a different key. Repeating the same simulation on the same worker can reuse the result until eviction or restart. Starting a new chat leaves the worker’s caches intact.
+
+**Observed usage.** In one test with 500 training rows, reported TabPFN usage increased by 12,000 credits between checks before and after a scenario simulation. This single observation does not establish a fixed cost per request. To measure usage, compare `get_api_usage()` before and after a new scenario, then repeat the identical request on the same worker. Keep other activity on the account idle during the test.
+
 ## Limits and next experiments
 
 - One simulator seed and one test cohort give point estimates. The 0.31-point gap at 8,000 rows may reflect sampling variation. Repeat across independent datasets and estimate paired uncertainty.
