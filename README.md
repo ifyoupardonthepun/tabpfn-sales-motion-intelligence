@@ -8,7 +8,7 @@ All data is synthetically generated. No proprietary code, customer information o
 
 ## Sales Motion Intelligence
 
-**Which technical engagement should a seller choose next?** This project compares six actions for a B2B sales opportunity and tests whether the model that best predicts wins also makes the best recommendations. This is based on a project I worked on while working at IBM on my Data Science team
+**Which technical engagement should a seller choose next?** This project compares six actions for a B2B sales opportunity and tests whether the model that best predicts wins also makes the best recommendations.
 
 **TabPFN v4 led on ROC-AUC at all seven training sizes. It led on simulated recommendation quality at four.** CatBoost chose actions with higher average simulated win probabilities at 100, 250 and 8,000 training rows.
 
