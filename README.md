@@ -1,6 +1,14 @@
+## Project Background
+
+This project was inspired by a predictive sales intelligence solution I developed during my time as a Data Scientist within IBM's Americas Technical Sales organisation. The original solution leveraged historical enterprise sales data, predictive modelling and time-series forecasting to recommend sequences of technical engagements designed to improve sales outcomes.
+
+This independent implementation revisits the same business problem using TabPFN, a tabular foundation model, and IBM watsonx Orchestrate. It extends the investigation through comparative model benchmarking, next-best-action recommendations, interactive scenario simulation and the evaluation of decision quality using known simulated outcomes.
+
+All data is synthetically generated. No proprietary code, customer information or internal datasets have been used. This project is independent of IBM and Prior Labs and does not imply an official partnership or endorsement.
+
 # Sales Motion Intelligence
 
-**Which technical engagement should a seller choose next?** This project compares six actions for a B2B sales opportunity and tests whether the model that best predicts wins also makes the best recommendations.
+**Which technical engagement should a seller choose next?** This project compares six actions for a B2B sales opportunity and tests whether the model that best predicts wins also makes the best recommendations. This is based on a project I worked on while working at IBM on my Data Science team
 
 **TabPFN v4 led on ROC-AUC at all seven training sizes. It led on simulated recommendation quality at four.** CatBoost chose actions with higher average simulated win probabilities at 100, 250 and 8,000 training rows.
 
@@ -142,5 +150,3 @@ The recommendation key includes the opportunity ID, model and supplied scenario 
 - The logistic baseline has additive action effects. Without action-by-context interactions it tends to choose the same action for every deal. An interaction-aware baseline would test how much this matters.
 - The simulator defines the action effects. Real sales teams choose engagements strategically, creating selection bias. The generator supports a separate confounded scenario through `--logging confounded`. Keep that experiment in a separate output directory.
 - The ranking optimises win probability without accounting for staff time, delivery costs or capacity. Validate a cost-aware policy in a controlled pilot before making revenue claims.
-
-This is an independent portfolio project. Prior Labs has not endorsed or validated the results.
