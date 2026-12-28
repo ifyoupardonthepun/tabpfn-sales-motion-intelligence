@@ -6,7 +6,7 @@ This independent implementation revisits the same business problem using TabPFN,
 
 All data is synthetically generated. No proprietary code, customer information or internal datasets have been used. This project is independent of IBM and Prior Labs and does not imply an official partnership or endorsement.
 
-# Sales Motion Intelligence
+## Sales Motion Intelligence
 
 **Which technical engagement should a seller choose next?** This project compares six actions for a B2B sales opportunity and tests whether the model that best predicts wins also makes the best recommendations. This is based on a project I worked on while working at IBM on my Data Science team
 
