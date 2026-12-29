@@ -150,3 +150,24 @@ The recommendation key includes the opportunity ID, model and supplied scenario 
 - The logistic baseline has additive action effects. Without action-by-context interactions it tends to choose the same action for every deal. An interaction-aware baseline would test how much this matters.
 - The simulator defines the action effects. Real sales teams choose engagements strategically, creating selection bias. The generator supports a separate confounded scenario through `--logging confounded`. Keep that experiment in a separate output directory.
 - The ranking optimises win probability without accounting for staff time, delivery costs or capacity. Validate a cost-aware policy in a controlled pilot before making revenue claims.
+
+## Credits
+
+This project is independently developed and built using the following technologies:
+
+- **[Prior Labs – TabPFN-4](https://priorlabs.ai/blog-posts/tabpfn-4):** Tabular foundation model used for predictive benchmarking, next-best-action recommendations and scenario simulation. Inference is performed through the Prior Labs hosted API using the [TabPFN Python client](https://github.com/PriorLabs/tabpfn-client), subject to [Prior Labs' Terms of Service](https://priorlabs.ai/general-terms-and-conditions).
+- **[IBM watsonx Orchestrate](https://www.ibm.com/products/watsonx-orchestrate):** Agentic AI interface for natural-language opportunity analysis, model comparison and sales recommendations.
+- **[CatBoost](https://github.com/catboost/catboost) and [scikit-learn](https://github.com/scikit-learn/scikit-learn):** Comparative machine learning baselines.
+- **[FastAPI](https://github.com/fastapi/fastapi):** REST API for model inference, opportunity analysis and scenario simulation.
+- **[Cloudflare](https://www.cloudflare.com/):** API connectivity and secure tunnel infrastructure.
+
+
+All datasets, simulation logic, benchmarking methodology, recommendation workflows and integration architecture were independently developed for this project. No proprietary company or customer data was used.
+
+This project is not affiliated with, sponsored by or endorsed by Prior Labs or IBM.
+
+### AI-Assisted Development
+
+OpenAI GPT-6.2 Sol and Anthropic Claude Sonnet were used as development assistants for debugging, synthetic data generation and README refinement.
+
+The project direction, experimental design, benchmarking methodology, architectural decisions and interpretation of results were guided and reviewed by the author. AI-assisted outputs were reviewed and validated as part of the development process.
