@@ -27,3 +27,5 @@ cloudflare.config.ts
 openapi*.json
 !orchestrate/openapi.example.json
 /results.json
+
+openapi_hackathon.json
