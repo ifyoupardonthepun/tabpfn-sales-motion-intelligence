@@ -10,7 +10,7 @@
       "get": {
         "summary": "Retrieve sales opportunity details (V3)",
         "description": "Retrieve synthetic opportunity characteristics\nand historical technical engagement information.",
-        "operationId": "get_opportunity_v3",
+        "operationId": "get_opportunity_hackathon",
         "security": [
           {
             "HTTPBearer": []
@@ -44,7 +44,7 @@
       "get": {
         "summary": "Recommend the next technical sales activity (V3)",
         "description": "Rank six technical engagements by their\npredicted probability of winning within 90 days.",
-        "operationId": "recommend_next_action_v3",
+        "operationId": "recommend_next_action_hackathon",
         "security": [
           {
             "HTTPBearer": []
@@ -93,7 +93,7 @@
       "get": {
         "summary": "Compare TabPFN, CatBoost and logistic regression (V3)",
         "description": "Compare recommendations from three predictive\nmodels using the same opportunity characteristics.",
-        "operationId": "compare_models_v3",
+        "operationId": "compare_models_hackathon",
         "security": [
           {
             "HTTPBearer": []
@@ -127,7 +127,7 @@
       "get": {
         "summary": "Evaluate hypothetical changes to a sales opportunity (V3)",
         "description": "Recalculate TabPFN recommendations after\nhypothetical changes to deal characteristics.\n\nInclude all active hypothetical changes on\nevery request.",
-        "operationId": "simulate_scenario_v3",
+        "operationId": "simulate_scenario_hackathon",
         "security": [
           {
             "HTTPBearer": []
@@ -208,7 +208,7 @@
       "get": {
         "summary": "Retrieve historical predictive model benchmarks (V3)",
         "description": "Retrieve predictive performance, recommendation\nquality and policy regret for a given training size.",
-        "operationId": "get_benchmark_results_v3",
+        "operationId": "get_benchmark_results_hackathon",
         "security": [
           {
             "HTTPBearer": []

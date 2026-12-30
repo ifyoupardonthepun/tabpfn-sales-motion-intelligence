@@ -7,6 +7,7 @@ export default defineConfig({
     compatibilityDate: "2026-12-17",
     entrypoint,
     env: {
+      API_ORIGIN: "https://api.example.com",
       VPC_SERVICE: bindings.vpcService({
         id: "REPLACE_WITH_YOUR_PRIVATE_SERVICE_ID",
         dev: { remote: true },

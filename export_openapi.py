@@ -26,7 +26,7 @@ def specification(url):
     schema["servers"] = [{"url": url.rstrip("/")}]
     for item in schema["paths"].values():
         op = item["get"]
-        op["operationId"] += "_v3"
+        op["operationId"] += "_hackathon"
         op["summary"] += " (V3)"
         op["responses"].pop("422", None)
         for parameter in op.get("parameters", []):
@@ -41,6 +41,6 @@ def specification(url):
 
 if __name__ == "__main__":
     result = specification(os.environ["PUBLIC_API_URL"])
-    out = Path(__file__).with_name("openapi_v3.json")
+    out = Path(__file__).with_name("openapi_hackathon.json")
     out.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(f"Exported {len(result['paths'])} tools to {out.name}")

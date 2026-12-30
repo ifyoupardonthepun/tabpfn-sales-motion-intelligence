@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1280 720" font-family="Calibri,Arial,sans-serif"><title>Sales Motion Advisor 2 Architecture</title><rect width="1280" height="720" fill="white"/>
+<text x="38" y="54.19" font-size="43" text-anchor="start" fill="#101010">Sales Motion Advisor 2 Architecture</text>
+<rect x="161" y="75" width="34" height="34" rx="17" fill="#FFFFFF" stroke="#0F62FE" stroke-width="1.3"/>
+<text x="178" y="98.6" font-size="20" text-anchor="middle" fill="#0F62FE">1</text>
+<rect x="595" y="75" width="34" height="34" rx="17" fill="#FFFFFF" stroke="#0F62FE" stroke-width="1.3"/>
+<text x="612" y="98.6" font-size="20" text-anchor="middle" fill="#0F62FE">2</text>
+<rect x="1052" y="75" width="34" height="34" rx="17" fill="#FFFFFF" stroke="#0F62FE" stroke-width="1.3"/>
+<text x="1069" y="98.6" font-size="20" text-anchor="middle" fill="#0F62FE">3</text>
+<rect x="38" y="120" width="280" height="132" rx="18" fill="#0F62FE" stroke="none" stroke-width="0"/>
+<text x="178" y="159.42" font-size="24" text-anchor="middle" fill="#FFFFFF">Seller</text>
+<text x="178" y="187.61" font-size="17" text-anchor="middle" fill="#FFFFFF">Uploads a synthetic sales CSV</text>
+<text x="178" y="208.61" font-size="17" text-anchor="middle" fill="#FFFFFF">Sets margin, costs and uplift</text>
+<text x="178" y="229.61" font-size="17" text-anchor="middle" fill="#FFFFFF">Assigns one architect or none</text>
+<rect x="373" y="120" width="478" height="132" rx="18" fill="#0F62FE" stroke="none" stroke-width="0"/>
+<text x="612" y="159.42" font-size="24" text-anchor="middle" fill="#FFFFFF">watsonx Orchestrate</text>
+<text x="612" y="187.61" font-size="17" text-anchor="middle" fill="#FFFFFF">Asks for permission before hosted inference</text>
+<text x="612" y="208.61" font-size="17" text-anchor="middle" fill="#FFFFFF">4 Python tools handle CSVs, forecasts and finance</text>
+<text x="612" y="229.61" font-size="17" text-anchor="middle" fill="#FFFFFF">5 OpenAPI tools handle stored deals and benchmarks</text>
+<rect x="906" y="120" width="336" height="132" rx="18" fill="#0F62FE" stroke="none" stroke-width="0"/>
+<text x="1074" y="159.42" font-size="24" text-anchor="middle" fill="#FFFFFF">Cloudflare Worker</text>
+<text x="1074" y="187.61" font-size="17" text-anchor="middle" fill="#FFFFFF">Checks routes, methods and headers</text>
+<text x="1074" y="208.61" font-size="17" text-anchor="middle" fill="#FFFFFF">Forwards requests through a private</text>
+<text x="1074" y="229.61" font-size="17" text-anchor="middle" fill="#FFFFFF">service binding and Cloudflare Tunnel</text>
+<text x="345.5" y="193.22" font-size="34" text-anchor="middle" fill="#0F62FE">↔</text>
+<text x="878.5" y="193.22" font-size="34" text-anchor="middle" fill="#0F62FE">↔</text>
+<text x="1069" y="284.73" font-size="31" text-anchor="middle" fill="#00874D">↕</text>
+<rect x="38" y="300" width="1204" height="234" rx="0" fill="none" stroke="#00874D" stroke-width="1.8"/>
+<text x="57" y="333.91" font-size="27" text-anchor="start" fill="#00874D">FastAPI</text>
+<text x="1220" y="331.94" font-size="18" text-anchor="end" fill="#172538">One server process validates bearer tokens and handles POST /csv and five GET routes.</text>
+<rect x="57" y="355" width="341" height="159" rx="18" fill="#FFFFFF" stroke="#0F62FE" stroke-width="1.35"/>
+<text x="227.5" y="393.09" font-size="23" text-anchor="middle" fill="#0F62FE">CSV session</text>
+<text x="227.5" y="422.61" font-size="17" text-anchor="middle" fill="#172538">Validates columns and outcome labels</text>
+<text x="227.5" y="445.61" font-size="17" text-anchor="middle" fill="#172538">Separates data by tenant, user and chat</text>
+<text x="227.5" y="468.61" font-size="17" text-anchor="middle" fill="#172538">Stores predictions and assumptions</text>
+<text x="227.5" y="491.61" font-size="17" text-anchor="middle" fill="#172538">Expires 30 minutes after upload</text>
+<rect x="513" y="355" width="365" height="159" rx="18" fill="#FFFFFF" stroke="#0F62FE" stroke-width="1.35"/>
+<text x="695.5" y="393.09" font-size="23" text-anchor="middle" fill="#0F62FE">Financial engine</text>
+<text x="695.5" y="422.61" font-size="17" text-anchor="middle" fill="#172538">Reads forecast scores and deal values</text>
+<text x="695.5" y="445.61" font-size="17" text-anchor="middle" fill="#172538">Applies assumed effects, margin and costs</text>
+<text x="695.5" y="468.61" font-size="17" text-anchor="middle" fill="#172538">Checks feasibility and break-even points</text>
+<text x="695.5" y="491.61" font-size="17" text-anchor="middle" fill="#172538">Ranks feasible options by incremental profit</text>
+<rect x="900" y="355" width="322" height="159" rx="18" fill="#FFFFFF" stroke="#0F62FE" stroke-width="1.35"/>
+<text x="1061" y="393.09" font-size="23" text-anchor="middle" fill="#0F62FE">Stored opportunities</text>
+<text x="1061" y="422.61" font-size="17" text-anchor="middle" fill="#172538">Retrieves synthetic deals</text>
+<text x="1061" y="445.61" font-size="17" text-anchor="middle" fill="#172538">Compares models across six actions</text>
+<text x="1061" y="468.61" font-size="17" text-anchor="middle" fill="#172538">Simulates changes to deal attributes</text>
+<text x="1061" y="491.61" font-size="17" text-anchor="middle" fill="#172538">Reports seven benchmark sizes</text>
+<text x="455.5" y="406.28" font-size="16" text-anchor="middle" fill="#00874D">Scores and</text>
+<text x="455.5" y="426.78" font-size="16" text-anchor="middle" fill="#00874D">inputs</text>
+<text x="455.5" y="458.54" font-size="38" text-anchor="middle" fill="#00874D">→</text>
+<text x="227" y="568.56" font-size="32" text-anchor="middle" fill="#0F62FE">↕</text>
+<text x="696" y="568.23" font-size="31" text-anchor="middle" fill="#00874D">↓</text>
+<rect x="38" y="585" width="470" height="110" rx="18" fill="#0F62FE" stroke="none" stroke-width="0"/>
+<text x="273" y="623.92" font-size="24" text-anchor="middle" fill="#FFFFFF">Hosted TabPFN v4</text>
+<text x="273" y="652.11" font-size="17" text-anchor="middle" fill="#FFFFFF">Receives labelled examples and features for new deals</text>
+<text x="273" y="673.11" font-size="17" text-anchor="middle" fill="#FFFFFF">Returns win probabilities or resolution estimates</text>
+<rect x="536" y="585" width="706" height="110" rx="18" fill="#0F62FE" stroke="none" stroke-width="0"/>
+<text x="889" y="623.92" font-size="24" text-anchor="middle" fill="#FFFFFF">Decision report in Orchestrate</text>
+<text x="889" y="652.11" font-size="17" text-anchor="middle" fill="#FFFFFF">Compares each assignment with leaving the architect unassigned</text>
+<text x="889" y="673.11" font-size="17" text-anchor="middle" fill="#FFFFFF">Reuses saved forecasts for follow-up scenarios without another model call</text>
+</svg>

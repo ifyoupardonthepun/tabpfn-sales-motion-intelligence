@@ -1,32 +1,59 @@
-# Connect a sales agent
+# Connect Sales Motion Advisor 2
 
-The [sample specification](openapi.example.json) uses a nonfunctional example hostname. All five operations require HTTP Bearer authentication. Keep the hosted model credential on the API host.
+To check the financial calculations without setting up an account, start with the [offline replay](../README.md#verify-the-example-offline).
 
-| Operation | Route | Purpose |
-|---|---|---|
-| `get_opportunity_v3` | GET /opportunity | Retrieve a held-out synthetic deal |
-| `recommend_next_action_v3` | GET /recommend | Score the original deal using tabpfn, catboost or logistic |
-| `compare_models_v3` | GET /compare | Run all three models on the original deal |
-| `simulate_scenario_v3` | GET /simulate | Override amount, stage, readiness or complexity for TabPFN |
-| `get_benchmark_results_v3` | GET /benchmark | Read a saved training size |
+For the full demo, you’ll need a private watsonx Orchestrate draft, a bearer connection, an HTTPS endpoint and hosted TabPFN access. The draft uses four Python tools and five OpenAPI operations.
 
-## Optional deployment
+## Start the API
 
-1. Generate the default synthetic data. Install the hosted requirements. Set a strong random SALES_API_KEY of at least 32 ASCII characters and configure TABPFN_TOKEN on the host. Start FastAPI with `python -m uvicorn api:app --host 127.0.0.1 --port 8000` on an unused port.
-2. For the optional [Worker](../cloudflare/index.ts), create a dedicated Cloudflare project with `cf init`. Copy the Worker to its src/index.ts and adapt [the config template](../cloudflare/cloudflare.config.example.ts) as cloudflare.config.ts. Bind VPC_SERVICE to a private HTTP service for 127.0.0.1 port 8000 using a named tunnel on the API host. Use an independent Worker name and your own service ID. If using another port, update both the binding target and Worker. The host must stay online.
-3. Review access restrictions, usage limits and rate limiting before deployment. The Worker filters paths and checks the header format. FastAPI verifies the actual token. The public /health endpoint checks reachability only. Keep data synthetic, limit who can invoke billable tools and avoid recording authorization headers.
-4. Set PUBLIC_API_URL to the HTTPS origin you control. Run `python export_openapi.py` from the repository root with the API key configured. The generated openapi_v3.json is ignored. Import it into a private watsonx Orchestrate draft, choose the five operations and configure the connection with SALES_API_KEY. Use a private credential scope. Never paste a token into agent instructions.
-5. Confirm that anonymous opportunity requests return 401. Try an authenticated lookup followed by a local CatBoost recommendation. Enable hosted calls only after checking credits.
+From the repository root, activate the environment from the README. Export SALES_API_KEY and TABPFN_TOKEN from your secret manager, plus PUBLIC_API_URL and API_PORT for your deployment. Keep credentials outside version control. Use a separate key for the API and a provider token for hosted predictions.
 
-## Example agent instructions
+```bash
+python -m pip install -r requirements-hosted.txt
+python generate_data.py
+: "${SALES_API_KEY:?Set a random bearer key of at least 32 ASCII characters}"
+: "${PUBLIC_API_URL:?Set your public HTTPS origin}"
+: "${API_PORT:?Choose an unused port for the private service}"
+python export_openapi.py
+python -m uvicorn api:app --port "$API_PORT" --workers 1
+```
 
-Use get_opportunity_v3 for deal summaries. Retain the active opportunity ID until the seller changes deals. Use recommend_next_action_v3 for ranked actions, defaulting to tabpfn. Use compare_models_v3 only on the original deal. Forward all active hypothetical overrides to simulate_scenario_v3 on every turn and clear them on reset. The simulation endpoint is stateless.
+Keep this process running. Use the same SALES_API_KEY in your private Orchestrate bearer connection. Preserve the key securely across restarts if you want to retain that connection. The model token stays on the host. The generated openapi_hackathon.json is ignored by Git.
 
-Use get_benchmark_results_v3 once per requested size. Present the model, action and 90-day prediction. Distinguish predicted differences from causal uplift. Use the tool percentages as returned. Never invent feature explanations, company details or missing scores. If a tool fails, report the unavailable result. Label each recommendation as a synthetic example.
+## Route requests
 
-## Example conversation
+Use a protected HTTPS origin that supports the five GET routes and POST /csv. The [Worker example](../cloudflare/index.ts) expects a VPC_SERVICE binding to the private service. Set API_ORIGIN to the private HTTP or HTTPS origin for the same service and port. Copy the Worker example into `src/index.ts` in your Worker project. Adapt the [configuration template](../cloudflare/cloudflare.config.example.ts) with your Worker name and private service ID, and connect the service through your named tunnel. An existing equivalent proxy can forward the same routes. The sample Worker requires Content-Length and text/csv for POST requests.
 
-- “Summarize SYN-00001846 and rank the six next actions.”
-- “Would CatBoost choose the same engagement?”
-- “What changes if the budget reaches $750,000 and the seller moves to technical evaluation?”
-- “Compare the benchmark at 500 and 8,000 training rows. Did the best predictor choose the best actions?”
+Check /health for reachability and confirm unauthenticated data requests fail. The API validates the bearer token. Restrict access to trusted testers, protect logs and set usage controls before making billable inference available. The prototype separates chat sessions. Use independent access controls before deploying it across tenants.
+
+## Import nine tools
+
+1. In the intended watsonx Orchestrate environment create a private bearer connection. The source templates use sales_motion_demo for the application ID. Copy the templates to the ignored directory below. In those copies only, replace the application ID if needed and replace https://sales-api.example.com with your bare HTTPS origin in all three modules. Never put credentials into source.
+
+   ```bash
+   mkdir -p .private
+   cp orchestrate/csv_tools.py orchestrate/advisor2_*_v6.py .private/
+   ```
+
+2. Import openapi_hackathon.json into your draft with that connection. Select get_opportunity_hackathon, recommend_next_action_hackathon, compare_models_hackathon, simulate_scenario_hackathon and get_benchmark_results_hackathon.
+3. With the Orchestrate ADK installed and authenticated, check the active environment and run the following from the root using the connection ID you configured.
+
+```bash
+orchestrate env list
+APP_ID=sales_motion_demo
+for module in csv_tools advisor2_portfolio_v6 advisor2_sensitivity_v6; do
+  orchestrate tools import -k python -f ".private/$module.py" -r orchestrate/tool-requirements.txt -a "$APP_ID" || break
+done
+orchestrate tools list
+```
+
+4. Attach advisor2_upload and advisor2_dataset from csv_tools plus advisor2_portfolio_v6 and advisor2_sensitivity_v6. Exclude prior finance tools. Paste [the draft instructions](instructions.txt), save and start a new preview.
+5. Run the [five demo prompts](../docs/demo.md) in order. Inspect tool inputs and responses. Expect one hosted prediction request and three portfolio comparisons. Status checks don’t run inference. A fresh hosted run may produce different scores.
+
+For mocked tool checks, use the Python interpreter in your Orchestrate ADK environment to run `python orchestrate/check_tools.py`. Status, clear and finance calls do not run inference. Explicit consent is an agent-level rule. API callers with credentials must respect it independently.
+
+## Test the boundaries
+
+- Ask for break-even and sensitivity at 1, 3, 5, 10, 15 and 20 percentage points. Verify that infeasible comparisons show no profit. Repeat the prior portfolio with no changes and confirm effects were retained.
+- Clear the dataset, then request a comparison. A new upload should be required. In-memory state expires 30 minutes after upload. Attachments and chat retention are separate.
+- CSVs must be UTF-8 with a header, at least two supported features and one target. Use [the fixture](../examples/advisor2_sales.csv) as a template. The picker accepts up to 130,944 bytes. Prediction needs 20–1,000 labelled rows and 1–20 blank outcomes for the chosen target. Classification needs at least three examples of each class. Use amount_usd for CSV deal economics.

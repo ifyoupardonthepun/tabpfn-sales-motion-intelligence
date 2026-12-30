@@ -130,5 +130,5 @@ class SalesTest(unittest.TestCase):
         self.assertEqual(specification("https://sales-api.example.com"), sample)
         self.assertEqual(len(sample["paths"]), 5)
         for path in sample["paths"].values():
-            self.assertTrue(path["get"]["operationId"].endswith("_v3"))
+            self.assertTrue(path["get"]["operationId"].endswith("_hackathon"))
             self.assertTrue(path["get"]["security"])

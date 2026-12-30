@@ -175,3 +175,7 @@ def benchmark_results(
         "results": execute(get_benchmark, int(training_rows)),
         "disclaimer": ("Synthetic benchmark using a single random seed."),
     }
+
+# Advisor 2 only. Keep separate from the five GET operations.
+from csv_endpoint import router as csv_router
+app.include_router(csv_router, dependencies=auth)

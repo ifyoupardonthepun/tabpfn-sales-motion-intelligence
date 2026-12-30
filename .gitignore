@@ -29,3 +29,19 @@ openapi*.json
 /results.json
 
 openapi_hackathon.json
+
+# Private integration builds, temporary settings and credentials
+.private/
+.dev.vars*
+*.pre_advisor*
+*.p12
+*.pfx
+*.jks
+*.sqlite*
+*.bak
+*.zip
+*.local
+*.local.*
+credentials*.json
+service-account*.json
+*.tfstate*
